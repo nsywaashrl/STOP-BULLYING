@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stop Bullying — Suarakan Nyaman</title>
+  <meta name="description" content="Website edukasi tentang bahaya bullying — kampanye, bantuan, dan tips. Warna: pink + hijau." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ff7ab6; /* primary pink */
+      --green:#2bd58b; /* accent green */
+      --pink-2:#ffd6e8;
+      --bg:#fffefc;
+      --text:#1f2a44;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:"Poppins",system-ui,Arial; color:var(--text);background:linear-gradient(180deg,var(--pink-2),#f6fff6 60%);} 
+
+    /* layout */
+    .container{max-width:1100px;margin:0 auto;padding:28px;position:relative}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--green));display:grid;place-items:center;color:white;font-weight:700;box-shadow:0 6px 18px rgba(43,213,139,0.12)}
+    nav ul{list-style:none;display:flex;gap:18px;padding:0;margin:0}
+    nav a{color:var(--text);text-decoration:none;font-weight:600}
+
+    /* hero */
+    .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;margin-top:28px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.6));border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(31,42,68,0.06);position:relative;overflow:visible}
+    h1{font-size:36px;margin:0 0 12px}
+    p.lead{margin:0 0 18px;opacity:0.95}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--pink),#ff6fb0);color:white}
+    .btn-outline{background:transparent;border:2px solid var(--green);color:var(--green)}
+
+    /* facts */
+    .stats{display:flex;gap:12px;margin-top:16px}
+    .stat{flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,0.8);text-align:center}
+    .stat strong{display:block;font-size:20px}
+
+    /* right panel */
+    .panel{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(43,213,139,0.08),rgba(255,122,182,0.05));}
+
+    /* sections */
+    section{margin-top:28px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{padding:18px;border-radius:12px;background:var(--glass);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(31,42,68,0.04)}
+
+    footer{margin:40px 0 20px;opacity:0.9;font-size:14px}
+
+    /* responsive */
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .logo{width:48px;height:48px}
+      h1{font-size:28px}
+    }
+
+    /* small interactions */
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:white;font-weight:600}
+    .tag-dot{width:10px;height:10px;border-radius:50%;background:var(--green)}
+
+    /* accessible focus */
+    a:focus,button:focus{outline:3px solid rgba(43,213,139,0.18);outline-offset:3px}
+
+    /* --- Copy animation / toast / confetti --- */
+    .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(12px) scale(.98);bottom:28px;padding:12px 18px;border-radius:12px;background:rgba(31,42,68,0.95);color:white;font-weight:700;opacity:0;pointer-events:none;transition:transform .36s cubic-bezier(.2,.9,.3,1),opacity .28s}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+
+    .confetti-piece{position:absolute;pointer-events:none;border-radius:2px;opacity:0;animation:confetti-fall 900ms forwards}
+    @keyframes confetti-fall{
+      0%{transform:translateY(-6px) rotate(0) scale(1);opacity:1}
+      100%{transform:translateY(140px) rotate(520deg) scale(.9);opacity:0}
+    }
+
+    /* subtle pulse on container when copied */
+    .pulse-copy{animation:pulse-copy .6s ease-out}
+    @keyframes pulse-copy{
+      0%{box-shadow:0 6px 30px rgba(31,42,68,0.06);transform:scale(1)}
+      50%{transform:scale(1.012);box-shadow:0 18px 46px rgba(31,42,68,0.09)}
+      100%{transform:scale(1);box-shadow:0 6px 30px rgba(31,42,68,0.06)}
+    }
+
+    /* animated check inside button */
+    .btn .check{display:inline-block;width:18px;height:18px;vertical-align:middle;margin-left:8px;opacity:0;transform:scale(.7);transition:all .28s}
+    .btn.copied .check{opacity:1;transform:scale(1)}
+
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:white;z-index:9999;transition:0.5s">
+    <div style="text-align:center">
+      <div style="width:60px;height:60px;border:6px solid #ff7ab6;border-top-color:#2bd58b;border-radius:50%;margin:auto;animation:spin 1s linear infinite"></div>
+      <p style="margin-top:14px;font-weight:600;color:#1f2a44">Loading...</p>
+    </div>
+  </div>
+
+  <style>
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+  <div class="container" id="canvas">
+    <header>
+      <div class="brand">
+        <div class="logo">NT</div>
+        <div>
+          <div style="font-weight:700">Stop Bullying</div>
+          <div style="font-size:12px;opacity:0.7">Bersama, aman, nyaman</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#cara">Cara Bantu</a></li>
+          <li><a href="#sumber">Sumber</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="hero-card">
+          <div class="pill"><span class="tag-dot"></span> Kampanye: #SuaraNyaman</div>
+          <h1>Stop Bullying — Suarakan Nyaman</h1>
+          <p class="lead">Bullying merusak rasa aman. Website ini menyediakan informasi, dukungan, dan langkah nyata untuk mencegah serta menolong korban. Warna: pink + hijau untuk hangat, empati, dan harapan.</p>
+          <div class="cta">
+            <button class="btn btn-primary" id="copyBtn">Bagikan Kampanye <span class="check">✓</span></button>
+            <button class="btn btn-outline" onclick="openResources()">Sumber Darurat</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <small>Remaja</small>
+              <strong>1 dari 3</strong>
+              <div>mengalami bullying</div>
+            </div>
+            <div class="stat">
+              <small>Sekolah</small>
+              <strong>30%</strong>
+              <div>peristiwa terjadi di sekolah</div>
+            </div>
+            <div class="stat">
+              <small>Online</small>
+              <strong>40%</strong>
+              <div>sebaran cyberbullying</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <h3 style="margin-top:0">Tingkatkan Empati</h3>
+          <p style="margin-bottom:12px">Latihan singkat: hari ini ucapkan 3 pujian jujur ke teman—buat lingkungan yang aman dimulai dari hal kecil.</p>
+
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-primary" style="flex:1" id="copyBtnAside">Bagikan Kampanye</button>
+            <button class="btn btn-outline" style="flex:1" onclick="openResources()">Sumber Darurat</button>
+          </div>
+        </aside>
+      </div>
+
+      <section id="about">
+        <h2>Tentang Bullying</h2>
+        <div class="cards">
+          <div class="card">
+            <h4>Apa itu Bullying?</h4>
+            <p>Bullying adalah tindakan berulang yang merugikan orang lain—secara verbal, fisik, atau online. Dampaknya jangka panjang pada mental dan fisik korban.</p>
+          </div>
+          <div class="card">
+            <h4>Jenis-jenis</h4>
+            <ul>
+              <li>Fisik (dorong, pukul)</li>
+              <li>Verbal (hina, mengejek)</li>
+              <li>Sosial (dikucilkan)</li>
+              <li>Cyberbullying (media sosial, chat)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Tanda Korban</h4>
+            <ul>
+              <li>Menarik diri, perubahan mood</li>
+              <li>Menurunnya prestasi</li>
+              <li>Sering sakit tanpa sebab jelas</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="cara">
+        <h2>Cara Membantu — Langkah Nyata</h2>
+        <div class="cards">
+          <div class="card">
+            <h4>Jika Kamu Melihat</h4>
+            <ol>
+              <li>Intervensi aman — alihkan perhatian atau hubungi guru.</li>
+              <li>Dukung korban secara pribadi setelahnya.</li>
+              <li>Catat waktu, tempat, dan saksi jika perlu lapor.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h4>Jika Kamu Korban</h4>
+            <ol>
+              <li>Beritahu orang yang dipercaya.</li>
+              <li>Simpan bukti (screenshot pesan).</li>
+              <li>Batasi interaksi online dengan pelaku.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h4>Untuk Orang Tua & Guru</h4>
+            <p>Bina komunikasi terbuka, buat aturan anti-bullying yang jelas, dan cepat tangani laporan.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sumber">
+        <h2>Sumber & Bantuan</h2>
+        <div class="cards">
+          <div class="card">
+            <h4>Hotline Nasional</h4>
+            <p>Jika bahaya atau ancaman, hubungi layanan darurat setempat segera.</p>
+          </div>
+          <div class="card">
+            <h4>Organisasi</h4>
+            <p>Daftar organisasi & LSM lokal yang menangani bullying dan kesehatan mental.</p>
+          </div>
+          <div class="card">
+            <h4>Materi Edukasi</h4>
+            <p>Template diskusi di sekolah, poster anti-bullying, dan panduan guru.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Kontak & Lapor</h2>
+        <div class="cards">
+          <div class="card">
+            <h4>Laporkan Ke Sekolah</h4>
+            <p>Gunakan formulir internal sekolah atau hubungi wali kelas.</p>
+          </div>
+          <div class="card">
+            <h4>Butuh Curhat?</h4>
+            <p><a href="https://www.instagram.com/nsywaashrl/" target="_blank">@nsywaashrl</a>
+          </div>
+          <div class="card">
+            <h4>Bagikan Cerita</h4>
+            <p>Bagikan pengalamanmu secara anonim untuk membantu orang lain merasa tidak sendiri.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+      <!-- Profil Pembuat Website -->
+      <section id="creator" style="margin-top:40px">
+        <h2>Profil Pembuat Website</h2>
+        <div class="card" style="max-width:500px;margin:auto;text-align:center">
+          <img src="https://i.pinimg.com/736x/f9/59/01/f95901b1df3133b0e974ef952fe88e8e.jpg" alt="Foto Pembuat" style="width:120px;height:120px;border-radius:50%;margin-bottom:12px;object-fit:cover"/>
+          <h3 style="margin:0">NASYWA SYAHRIJAL</h3>
+          <p style="opacity:0.8">PSIKOLOG & DESAINER WEBSITE</p>
+          <p>Saya membuat website ini untuk membantu menyebarkan edukasi dan mencegah bullying melalui informasi yang mudah dipahami dan desain yang ramah.</p>
+        </div>
+      </section>
+
+    <footer>
+      &copy; 2025 Stop Bullying — Dibuat untuk meningkatkan empati dan keamanan. Warna tema: pink & hijau.
+    </footer>
+  </div>
+
+  <!-- Toast (copy feedback) -->
+  <div class="toast" id="toast">Link disalin! Terima kasih sudah berbagi 💚</div>
+
+  <script>
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function openResources(){
+      alert('Jika dalam bahaya, hubungi layanan darurat setempat. Untuk sumber lokal , tambahkan link organisasi Anda di bagian Sumber.');
+    }
+
+    // --- Copy + Animation logic ---
+    const copyBtns = [document.getElementById('copyBtn'), document.getElementById('copyBtnAside')];
+    const toast = document.getElementById('toast');
+    const canvas = document.getElementById('canvas');
+
+    async function copyAndAnimate(text){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(text);
+        } else {
+          // fallback
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta);
+          ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        showToast();
+        burstConfetti();
+        pulseCanvas();
+      }catch(e){
+        // if permission denied or other issue, fallback to prompt
+        prompt('Salin link untuk dibagikan:', text);
+      }
+    }
+
+    function showToast(){
+      toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(()=> toast.classList.remove('show'), 2200);
+    }
+
+    function pulseCanvas(){
+      canvas.classList.remove('pulse-copy');
+      // restart animation
+      void canvas.offsetWidth;
+      canvas.classList.add('pulse-copy');
+    }
+
+    function burstConfetti(){
+      const colors = ['#ff7ab6','#ffd6e8','#2bd58b','#ffd166','#7bdff6'];
+      const count = 14;
+      const rect = canvas.getBoundingClientRect();
+      for(let i=0;i<count;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const size = Math.floor(Math.random()*10)+6;
+        el.style.width = size+'px'; el.style.height = (size*.6)+'px';
+        el.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*220) + 'px';
+        el.style.top = (rect.top + rect.height/2 - 20 + (Math.random()-0.5)*60) + 'px';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.transform = `translateY(0) rotate(${Math.random()*360}deg)`;
+        el.style.zIndex = 9999;
+        document.body.appendChild(el);
+        // remove after animation
+        setTimeout(()=> el.remove(), 950);
+      }
+    }
+
+    // Button visual feedback (checkmark)
+    function setBtnCopied(btn){
+      if(!btn) return;
+      btn.classList.add('copied');
+      setTimeout(()=> btn.classList.remove('copied'), 1600);
+    }
+
+    copyBtns.forEach(b=>{
+      if(!b) return;
+      b.addEventListener('click', ()=>{
+        const url = location.href.split('#')[0];
+        copyAndAnimate(url);
+        setBtnCopied(b);
+      });
+    });
+
+    window.addEventListener('load',()=>{
+      const l=document.getElementById('loading');
+      l.style.opacity='0';
+      setTimeout(()=> l.style.display='none',500);
+    });
+  </script>
+</body>
+</html>
